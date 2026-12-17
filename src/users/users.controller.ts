@@ -52,6 +52,7 @@ export class UsersController {
   @UseGuards(JwtAuthGuard)
   @Roles('ADMIN')
   @UseGuards(RolesGuard)
+  @UsePipes(ValidationPipe)
   @Post('/role')
   async addRole(@Body() addRoleDto: AddRoleDto) {
     return this.userSerivice.addRole(addRoleDto);

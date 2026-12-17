@@ -6,6 +6,6 @@ export class ValidationExeption extends HttpException {
   constructor(response: any) {
     super(response, HttpStatus.BAD_REQUEST);
 
-    this.message = response;
+    this.messages = response;
   }
 }
