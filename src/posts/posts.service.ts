@@ -1,0 +1,21 @@
+import { Injectable } from '@nestjs/common';
+import { CreatePostDto } from './dto/create-post.dto.js';
+import { InjectModel } from '@nestjs/sequelize';
+import { Post } from './posts.model.js';
+import { FilesService } from '../files/files.service.js';
+
+@Injectable()
+export class PostsService {
+  constructor(
+    @InjectModel(Post) private postRepository: typeof Post,
+    private filesService: FilesService,
+  ) {}
+
+  async create(dto: CreatePostDto, image: any) {
+    const fileName = await this.filesService.create(image);
+
+    const post = await this.postRepository.create({ ...dto, image: fileName });
+
+    return post;
+  }
+}

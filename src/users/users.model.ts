@@ -1,7 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { BelongsToMany, Column, DataType, Model, Table } from 'sequelize-typescript';
+import { BelongsToMany, Column, DataType, HasMany, Model, Table } from 'sequelize-typescript';
 import { Role } from '../roles/roles.model.js';
 import { UserRoles } from '../roles/user-roles.model.js';
+import { Post } from '../posts/posts.model.js';
 
 interface UserCreationAttrs {
   email: string;
@@ -50,4 +51,7 @@ export class User extends Model<User, UserCreationAttrs> {
     () => UserRoles,
   )
   declare roles: Role[];
+
+  @HasMany(() => Post)
+  declare posts: Post[];
 }
